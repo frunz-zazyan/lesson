@@ -6,7 +6,7 @@ const server = http.createServer((req,res)=>{
         res.write("home page")
         res.end()
     }else if(req.url === "/users"){
-        res.write("user page")
+        res.write("user pageeeeee")
         res.end()
     }
     res.end()
