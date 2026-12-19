@@ -15,6 +15,21 @@ const server = http.createServer((req,res)=>{
                 res.write("html not found")
                 res.end()
             })
+    }else if(req.url === "/api" && req.method === "GET"){
+        fs.promises.readFile("./users.json", "utf-8")
+            .then((data)=>{
+                res.writeHead(200, {"Content-Type" : "application/json"})
+                res.write(data)
+                res.end()
+            })
+            .catch((err)=>{
+                res.writeHead(404, {statusMessage : "json not found", "Content-Type" : "text/plain"})
+                res.write("json not found")
+                res.end()
+            })
+    }
+    else{
+        res.end()
     }
 })
 
