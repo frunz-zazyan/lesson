@@ -1,6 +1,5 @@
 const http = require("http")
 const fs = require("fs")
-const { log } = require("console")
 
 const server = http.createServer((req,res)=>{
 
@@ -12,7 +11,8 @@ const server = http.createServer((req,res)=>{
                 res.end()
             })
             .catch((err)=>{
-                console.log(err)
+                res.writeHead(404, {statusMessage : "html not found", "Content-Type" : "text/plain"})
+                res.write("html not found")
                 res.end()
             })
     }
